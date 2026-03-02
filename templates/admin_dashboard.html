@@ -1,0 +1,158 @@
+<!-- admin_dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Face Recognition System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2>Face Recognition System</h2>
+            <div class="user-welcome">
+                <div class="user-avatar">
+                    <span class="avatar-icon">👑</span>
+                </div>
+                <div class="user-details">
+                    <strong>{{ user.name or user.user_id }}</strong>
+                    <span>Administrator</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sidebar-nav">
+            <a href="{{ url_for('admin_dashboard') }}" class="nav-item active">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="{{ url_for('admin_face_capture') }}" class="nav-item">
+                <span class="nav-icon">👤</span>
+                <span class="nav-text">Face Registration</span>
+            </a>
+            <a href="{{ url_for('logout') }}" class="nav-item logout">
+                <span class="nav-icon">🚪</span>
+                <span class="nav-text">Logout</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1>Admin Dashboard</h1>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="refreshUsersBtn">
+                        <span class="btn-icon">🔄</span>
+                        Refresh Users
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <!-- User Info Card -->
+            <div class="dashboard-card">
+                <h2>My Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>User ID:</label>
+                        <span>{{ user.user_id }}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Email:</label>
+                        <span>{{ user.email }}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Role:</label>
+                        <span class="role-badge admin">{{ user.role|title }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="dashboard-card">
+                <h2>Quick Actions</h2>
+                <div class="quick-actions">
+                    <a href="{{ url_for('admin_face_capture') }}" class="btn btn-primary">
+                        <span class="btn-icon">👤</span>
+                        Face Registration
+                    </a>
+                    <button class="btn btn-secondary" id="exportDataBtn">
+                        <span class="btn-icon">📤</span>
+                        Export Data
+                    </button>
+                    <button class="btn btn-secondary" id="systemStatsBtn">
+                        <span class="btn-icon">📈</span>
+                        System Statistics
+                    </button>
+                </div>
+            </div>
+
+            <!-- All Users Table -->
+            <div class="dashboard-card full-width">
+                <div class="card-header">
+                    <h2>User Management</h2>
+                    <div class="card-actions">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search users..." id="userSearch">
+                            <span class="search-icon">🔍</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="users-table-container">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Face Encoding</th>
+                                <th>Created At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            {% if users %}
+                                {% for user_id, user_data in users.items() %}
+                                    <tr>
+                                        <td class="user-id">{{ user_id }}</td>
+                                        <td class="user-name">{{ user_data.name or user_id }}</td>
+                                        <td class="user-email">{{ user_data.email }}</td>
+                                        <td>
+                                            <span class="role-badge {{ user_data.role }}">
+                                                {{ user_data.role|title }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="encoding-status {{ 'has-encoding' if user_data.has_face_encoding else 'no-encoding' }}">
+                                                {{ '✅ Registered' if user_data.has_face_encoding else '❌ Not Registered' }}
+                                            </span>
+                                        </td>
+                                        <td class="created-at">{{ user_data.created_at or 'N/A' }}</td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="6" class="no-data">
+                                        <div class="no-data-content">
+                                            <span class="no-data-icon">📝</span>
+                                            <p>No users found in the system</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/admin_dashboard.js') }}"></script>
+</body>
+</html>

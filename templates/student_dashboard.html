@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>Student Dashboard</h1>
+            <div class="user-info">
+                <span>Welcome, {{ user.name or user.user_id }}</span>
+                <a href="{{ url_for('logout') }}" class="btn btn-logout">Logout</a>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="dashboard-card">
+                <h2>My Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>User ID:</label>
+                        <span>{{ user.user_id }}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Email:</label>
+                        <span>{{ user.email }}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Role:</label>
+                        <span>{{ user.role|title }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>My Attendance History</h2>
+                <p style="color: #666; margin-bottom: 15px;">
+                    View your attendance records. Attendance is marked by your lecturers.
+                </p>
+                <div id="attendanceList" class="attendance-list">
+                    {% if attendance %}
+                        {% for record in attendance %}
+                            <div class="attendance-record">
+                                <div class="attendance-date">
+                                    <strong>Date:</strong> {{ record.date }}
+                                </div>
+                                <div class="attendance-course">
+                                    <strong>Course:</strong> {{ record.course }}
+                                </div>
+                                <div class="attendance-time">
+                                    <strong>Time:</strong> {{ record.time }}
+                                </div>
+                                <div class="attendance-session">
+                                    <strong>Session ID:</strong> {{ record.session_id }}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p>No attendance records found.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
+

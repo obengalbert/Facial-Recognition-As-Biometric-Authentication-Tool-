@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecturer Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>Lecturer Dashboard</h1>
+            <div class="user-info">
+                <span>Welcome, {{ user.name or user.user_id }}</span>
+                <a href="{{ url_for('logout') }}" class="btn btn-logout">Logout</a>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="dashboard-card">
+                <h2>My Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>User ID:</label>
+                        <span>{{ user.user_id }}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Email:</label>
+                        <span>{{ user.email }}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Role:</label>
+                        <span>{{ user.role|title }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>Session Management</h2>
+                <div class="session-controls">
+                    <div class="form-group">
+                        <label for="course">Course:</label>
+                        <input type="text" id="course" placeholder="Enter course code" value="default">
+                    </div>
+                    <div class="form-group">
+                        <label for="sessionName">Session Name:</label>
+                        <input type="text" id="sessionName" placeholder="Enter session name">
+                    </div>
+                    <div class="button-group">
+                        <button class="btn btn-primary" id="startSessionBtn">Start Session</button>
+                        <button class="btn btn-danger" id="stopSessionBtn">Stop Session</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>Active Sessions</h2>
+                <div id="activeSessions" class="sessions-list">
+                    {% if active_sessions %}
+                        {% for course, sessions in active_sessions.items() %}
+                            <div class="session-item">
+                                <h3>Course: {{ course }}</h3>
+                                {% for session_id, session_data in sessions.items() %}
+                                    <div class="session-detail"
+                                         data-course="{{ course }}"
+                                         data-session-id="{{ session_id }}"
+                                         data-status="{{ session_data.status }}">
+                                        <span>Session ID: {{ session_id }}</span>
+                                        <span>Status: {{ session_data.status }}</span>
+                                        <span>Start Time: {{ session_data.start_time }}</span>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p>No active sessions.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>Quick Actions</h2>
+                <div class="quick-actions">
+                    <a href="{{ url_for('lecturer_mark_attendance') }}" class="btn btn-primary">
+                        <span class="btn-icon">📷</span>
+                        Mark Attendance (Face Recognition)
+                    </a>
+                    <a href="{{ url_for('lecturer_view_attendance') }}" class="btn btn-secondary">
+                        <span class="btn-icon">📊</span>
+                        View Attendance Records
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/lecturer_dashboard.js') }}"></script>
+</body>
+</html>
+

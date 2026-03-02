@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>Live Attendance</h1>
+            <div class="user-info">
+                <span>Lecturer: {{ user.name or user.user_id }}</span>
+                <a href="{{ url_for('lecturer_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="dashboard-card">
+                <h2>Live Attendance Tracking</h2>
+                <p>Attendance will be automatically marked when students log in via face recognition.</p>
+                <div id="attendanceUpdates" class="attendance-updates">
+                    <!-- Attendance updates will appear here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/live_attendance.js') }}"></script>
+</body>
+</html>
+

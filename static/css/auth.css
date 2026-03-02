@@ -1,0 +1,702 @@
+/* ========================================
+   MODERN COMPACT LOGIN PAGE
+   Scrollable, Centered, Optimized
+   ======================================== */
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --glass-bg: rgba(255, 255, 255, 0.95);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.3);
+    --shadow-xl: 0 30px 90px rgba(0, 0, 0, 0.4);
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: auto; /* Enable vertical scrolling */
+}
+
+/* Animated Background Particles */
+body::before {
+    content: '';
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background-image: 
+        radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    background-position: 0 0, 25px 25px;
+    animation: particleFloat 20s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes particleFloat {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-50px, -50px); }
+}
+
+/* Container - Compact and Centered */
+.auth-container {
+    width: 100%;
+    max-width: 480px; /* Reduced from 500px */
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 0.6s ease-out;
+    margin: auto;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Compact Glassmorphic Card */
+.auth-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: var(--shadow-lg);
+    padding: 35px 30px; /* Reduced padding */
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.auth-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 70%
+    );
+    transform: rotate(45deg);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.auth-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-xl);
+}
+
+.face-login-card,
+.admin-card {
+    max-width: 520px; /* Slightly larger for face login */
+}
+
+/* Compact Header */
+.auth-header {
+    text-align: center;
+    margin-bottom: 25px; /* Reduced from 40px */
+    position: relative;
+    z-index: 1;
+}
+
+.auth-header h1 {
+    font-size: 2em; /* Reduced from 2.5em */
+    font-weight: 800;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px; /* Reduced from 10px */
+    letter-spacing: -1px;
+    animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { filter: hue-rotate(0deg); }
+    50% { filter: hue-rotate(20deg); }
+}
+
+.auth-header p {
+    color: #666;
+    font-size: 1em; /* Reduced from 1.1em */
+    font-weight: 500;
+}
+
+/* Compact Role Selector */
+.role-selector {
+    margin-bottom: 20px; /* Reduced from 30px */
+}
+
+.role-selector label {
+    display: block;
+    margin-bottom: 10px; /* Reduced from 15px */
+    font-weight: 700;
+    color: #333;
+    font-size: 0.95em; /* Reduced */
+}
+
+.role-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columns for compactness */
+    gap: 10px; /* Reduced from 12px */
+}
+
+.role-btn {
+    padding: 12px 8px; /* Reduced padding */
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    font-weight: 700;
+    font-size: 0.85em; /* Reduced font size */
+    position: relative;
+    overflow: hidden;
+}
+
+.role-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(102, 126, 234, 0.1);
+    transition: width 0.6s, height 0.6s, top 0.6s, left 0.6s;
+}
+
+.role-btn:hover::before {
+    width: 300px;
+    height: 300px;
+    top: -150px;
+    left: -150px;
+}
+
+.role-btn:hover {
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.2);
+}
+
+.role-btn.active {
+    border-color: #667eea;
+    background: var(--primary-gradient);
+    color: white;
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    transform: scale(1.03);
+}
+
+/* Compact Form Elements */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px; /* Reduced from 25px */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* Reduced from 10px */
+}
+
+.form-group label {
+    font-weight: 700;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95em; /* Reduced */
+}
+
+.form-group label .icon {
+    font-size: 1.2em;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px 16px; /* Reduced from 16px 20px */
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 15px; /* Reduced from 16px */
+    transition: var(--transition-smooth);
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    transform: translateY(-1px);
+}
+
+/* Compact Buttons */
+.auth-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Reduced from 15px */
+    margin-top: 20px; /* Reduced from 30px */
+}
+
+.btn {
+    padding: 14px 24px; /* Reduced from 18px 30px */
+    border: none;
+    border-radius: 12px;
+    font-size: 16px; /* Reduced from 17px */
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::after {
+    width: 400px;
+    height: 400px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: var(--primary-gradient);
+    color: white;
+    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn-danger,
+.btn-stop {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    box-shadow: 0 4px 16px rgba(245, 87, 108, 0.4);
+}
+
+.btn-logout {
+    background: #ef4444;
+    color: white;
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 10px;
+}
+
+.btn-icon {
+    font-size: 18px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Compact Status Messages */
+.status-message {
+    padding: 12px 16px; /* Reduced from 16px 20px */
+    border-radius: 12px;
+    margin-top: 12px; /* Reduced from 15px */
+    display: none;
+    font-weight: 600;
+    font-size: 0.9em; /* Slightly smaller */
+    animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.status-message.success {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    color: #155724;
+    border: 2px solid #c3e6cb;
+    display: block;
+}
+
+.status-message.error {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    color: #721c24;
+    border: 2px solid #f5c6cb;
+    display: block;
+}
+
+.status-message.warning {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+    color: #856404;
+    border: 2px solid #ffeaa7;
+    display: block;
+}
+
+.status-message.info {
+    background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+    color: #0c5460;
+    border: 2px solid #bee5eb;
+    display: block;
+}
+
+/* Compact Scanning Indicator */
+.scanning {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px; /* Reduced from 20px */
+    color: #667eea;
+    font-weight: 700;
+    font-size: 0.95em;
+    margin-top: 16px; /* Reduced from 20px */
+    background: rgba(102, 126, 234, 0.1);
+    border-radius: 12px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(102, 126, 234, 0.2);
+    border-top: 3px solid #667eea;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Compact Camera Panel */
+.camera-panel {
+    position: relative;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    border-radius: 16px; /* Reduced from 25px */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px; /* Reduced from 350px */
+    margin: 20px 0; /* Reduced from 30px */
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.camera-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#video {
+    width: 100%;
+    height: auto;
+    max-height: 350px; /* Reduced from 450px */
+    object-fit: contain;
+    transform: scaleX(-1);
+    border-radius: 14px;
+}
+
+/* Animated Face Detection Overlay */
+.overlay-canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scaleX(-1);
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* Compact Confidence Meter */
+.confidence-meter {
+    position: absolute;
+    bottom: 15px; /* Reduced from 20px */
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 12px 24px; /* Reduced from 15px 30px */
+    border-radius: 40px;
+    z-index: 10;
+    display: none;
+}
+
+.confidence-meter.active {
+    display: block;
+    animation: fadeInUp 0.4s ease-out;
+}
+
+.confidence-bar {
+    width: 180px; /* Reduced from 200px */
+    height: 6px; /* Reduced from 8px */
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 6px;
+}
+
+.confidence-fill {
+    height: 100%;
+    background: var(--success-gradient);
+    border-radius: 10px;
+    transition: width 0.3s ease-out;
+}
+
+.camera-placeholder {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.placeholder-icon {
+    font-size: 64px; /* Reduced from 80px */
+    margin-bottom: 16px;
+    opacity: 0.6;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.camera-placeholder p {
+    font-size: 16px; /* Reduced from 18px */
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+}
+
+/* Compact FPS Counter */
+.fps-counter {
+    position: absolute;
+    top: 12px; /* Reduced from 15px */
+    right: 12px;
+    background: rgba(0, 255, 0, 0.2);
+    backdrop-filter: blur(10px);
+    color: #0f0;
+    padding: 8px 14px; /* Reduced from 10px 18px */
+    border-radius: 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px; /* Reduced from 14px */
+    font-weight: bold;
+    z-index: 10;
+    border: 2px solid rgba(0, 255, 0, 0.4);
+    box-shadow: 0 0 16px rgba(0, 255, 0, 0.3);
+}
+
+/* Admin Sections - Compact */
+.admin-section {
+    margin-bottom: 30px; /* Reduced from 40px */
+    padding-bottom: 30px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.admin-section:last-child {
+    border-bottom: none;
+}
+
+.admin-section h2 {
+    margin-bottom: 20px; /* Reduced from 25px */
+    color: #333;
+    font-size: 1.5em; /* Reduced from 1.8em */
+    font-weight: 800;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .auth-container {
+        max-width: 100%;
+        padding: 0 10px;
+    }
+
+    .auth-card {
+        padding: 25px 20px;
+        border-radius: 20px;
+    }
+
+    .auth-header h1 {
+        font-size: 1.75em;
+    }
+
+    .role-buttons {
+        grid-template-columns: 1fr; /* Stack on mobile */
+        gap: 8px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .camera-panel {
+        min-height: 220px;
+    }
+}
+
+/* Compact scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(102, 126, 234, 0.5);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(102, 126, 234, 0.7);
+}
+
+/* Loading State */
+.loading {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.loading .btn {
+    cursor: wait;
+}
+
+/* Success Animation */
+.success-animation {
+    animation: successPulse 0.6s ease-out;
+}
+
+@keyframes successPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+        box-shadow: 0 30px 100px rgba(16, 185, 129, 0.4);
+    }
+}
+
+/* Add this to auth.css - Force input fields to be editable */
+.form-group input {
+    background: white !important;
+    color: #333 !important;
+    border: 2px solid #e0e0e0 !important;
+    pointer-events: all !important;
+    opacity: 1 !important;
+    cursor: text !important;
+}
+
+.form-group input:focus {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+}
+
+/* Ensure no disabled styling is applied */
+.form-group input:disabled {
+    background: #f5f5f5 !important;
+    color: #999 !important;
+    cursor: not-allowed !important;
+}
+
+/* Add to auth.css */
+#user_id {
+    background: white !important;
+    color: #333 !important;
+    border: 2px solid #e0e0e0 !important;
+    pointer-events: auto !important;
+    opacity: 1 !important;
+    cursor: text !important;
+}
+
+#user_id:focus {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* Nuclear option - override everything */
+input[type="text"]:not([class*="disabled"]):not([readonly]) {
+    background: white !important;
+    color: #333 !important;
+    border: 2px solid #e0e0e0 !important;
+    pointer-events: auto !important;
+    opacity: 1 !important;
+    cursor: text !important;
+}

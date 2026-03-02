@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Attendance - Lecturer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>Attendance Records</h1>
+            <div class="user-info">
+                <span>Lecturer: {{ user.name or user.user_id }}</span>
+                <a href="{{ url_for('lecturer_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <!-- Filter Section -->
+            <div class="dashboard-card">
+                <h2>Filter Records</h2>
+                <form method="GET" action="{{ url_for('lecturer_view_attendance') }}" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 15px; align-items: end;">
+                    <div class="form-group">
+                        <label for="date">Date:</label>
+                        <input type="date" id="date" name="date" value="{{ date or '' }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="course">Course:</label>
+                        <input type="text" id="course" name="course" placeholder="Course code" value="{{ course or '' }}">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                </form>
+            </div>
+
+            <!-- Attendance Records -->
+            <div class="dashboard-card" style="grid-column: 1 / -1;">
+                <h2>Attendance Records</h2>
+                {% if attendance %}
+                    <div class="attendance-records">
+                        {% for date_key, courses in attendance.items() %}
+                            <div class="attendance-date-section">
+                                <h3>{{ date_key }}</h3>
+                                {% for course_key, students in courses.items() %}
+                                    <div class="attendance-course-section">
+                                        <h4>Course: {{ course_key }}</h4>
+                                        <table class="attendance-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Student ID</th>
+                                                    <th>Session ID</th>
+                                                    <th>Time</th>
+                                                    <th>Method</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for student_id, sessions in students.items() %}
+                                                    {% for session_id, session_data in sessions.items() %}
+                                                        <tr>
+                                                            <td>{{ student_id }}</td>
+                                                            <td>{{ session_id }}</td>
+                                                            <td>{{ session_data.time }}</td>
+                                                            <td>{{ session_data.method }}</td>
+                                                        </tr>
+                                                    {% endfor %}
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p>No attendance records found for the selected filters.</p>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+
+    <style>
+        .attendance-records {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .attendance-date-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        .attendance-date-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .attendance-course-section {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .attendance-course-section h4 {
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .attendance-table th,
+        .attendance-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .attendance-table th {
+            background: #f0f0f0;
+            font-weight: 600;
+        }
+
+        .attendance-table tr:hover {
+            background: #f9f9f9;
+        }
+    </style>
+</body>
+</html>
+

@@ -1,0 +1,88 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Login System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Face Recognition System</h1>
+            <p>Secure Biometric Authentication</p>
+        </header>
+
+        <main>
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="panel-header">
+                    <h3>Authentication Panel</h3>
+                    <p>Register or login using facial recognition</p>
+                </div>
+
+                <div class="input-group">
+                    <label for="username">
+                        <span class="input-icon">👤</span>
+                        User ID
+                    </label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        placeholder="Enter your user ID"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="button-group">
+                    <button id="registerBtn" class="btn btn-register">
+                        <span class="btn-icon">📷</span>
+                        Register Face
+                    </button>
+                    <button id="loginBtn" class="btn btn-login">
+                        <span class="btn-icon">🔐</span>
+                        Login with Face
+                    </button>
+                    <button id="stopBtn" class="btn btn-stop" style="display: none;">
+                        <span class="btn-icon">⏹</span>
+                        Stop Camera
+                    </button>
+                </div>
+
+                <div class="status-panel">
+                    <div id="status" class="status">Ready to authenticate</div>
+                    <div id="scanning" class="scanning" style="display: none;">
+                        <div class="spinner"></div>
+                        <span>Scanning facial features...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Camera Preview -->
+            <div class="camera-panel">
+                <div class="camera-header">
+                    <h3>Live Camera Feed</h3>
+                    <div class="camera-indicators">
+                        <div class="indicator live"></div>
+                        <span>Face Detection</span>
+                    </div>
+                </div>
+                <div id="cameraContainer" class="camera-container">
+                    <video id="video" autoplay playsinline></video>
+                    <canvas id="overlay" class="overlay-canvas"></canvas>
+                    <canvas id="canvas" style="display: none;"></canvas>
+                    <div id="cameraPlaceholder" class="camera-placeholder">
+                        <div class="placeholder-icon">📹</div>
+                        <p>Click 'Register Face' or 'Login with Face' to start camera</p>
+                    </div>
+                </div>
+                <div id="fps" class="fps-counter" style="display: none;">FPS: 0</div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

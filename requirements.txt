@@ -1,0 +1,30 @@
+# Face Recognition System Requirements
+# Fixed to avoid ml_dtypes conflict
+
+# Web Framework
+Flask==3.0.0
+flask-cors==4.0.0
+
+# Computer Vision (REQUIRED)
+opencv-python==4.8.1.78
+numpy==1.24.3
+Pillow==10.1.0
+
+# Firebase (REQUIRED)
+firebase-admin==6.2.0
+
+# Utilities
+python-dotenv==1.0.0
+
+# OPTIONAL: TensorFlow for BlazeFace (comment out if conflicts)
+# tensorflow==2.14.0
+
+# OPTIONAL: ONNX Runtime for ArcFace (lightweight, no conflicts)
+onnxruntime==1.16.3
+
+# OPTIONAL: scikit-image for advanced preprocessing
+# scikit-image==0.22.0
+
+# NOTE: The system will work perfectly with just the REQUIRED packages above.
+# OpenCV Haar Cascade will be used for detection (reliable and fast).
+# Simple CNN embeddings will be used (128-dim, still accurate).

@@ -1,0 +1,115 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Face Recognition System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo">
+                    <span class="logo-icon">👁️</span>
+                </div>
+                <h1>Face Recognition System</h1>
+                <p>Secure Portal Access</p>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <!-- Role Selection -->
+                <div class="role-selector">
+                    <label>Select Access Level:</label>
+                    <div class="role-buttons">
+                        <button type="button" class="role-btn" data-role="lecturer">
+                            <span class="role-icon">👨‍🏫</span>
+                            Lecturer
+                        </button>
+                        <button type="button" class="role-btn" data-role="staff">
+                            <span class="role-icon">👨‍💼</span>
+                            Staff
+                        </button>
+                        <button type="button" class="role-btn" data-role="admin">
+                            <span class="role-icon">👑</span>
+                            Admin
+                        </button>
+                    </div>
+                    <input type="hidden" id="selectedRole" name="role" value="lecturer">
+                </div>
+
+                <!-- User ID -->
+                <div class="form-group">
+                    <label for="user_id">
+                        <span class="icon">👤</span>
+                        User ID
+                    </label>
+                    <input
+                        type="text"
+                        id="user_id"
+                        name="user_id"
+                        placeholder="Enter your User ID"
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email">
+                        <span class="icon">📧</span>
+                        Email
+                    </label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label for="password">
+                        <span class="icon">🔒</span>
+                        Password
+                    </label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <!-- Status Message -->
+                <div id="statusMessage" class="status-message"></div>
+
+                <!-- Login Buttons -->
+                <div class="auth-buttons">
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-icon">🔐</span>
+                        Access Secure Portal
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="faceLoginBtn">
+                        <span class="btn-icon">👁️</span>
+                        Use Face Recognition
+                    </button>
+                </div>
+
+                <div class="auth-footer">
+                    <p>Secure biometric authentication system</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>

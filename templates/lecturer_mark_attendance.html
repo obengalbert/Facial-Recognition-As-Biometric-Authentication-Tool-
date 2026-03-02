@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Attendance - Lecturer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>Mark Student Attendance</h1>
+            <div class="user-info">
+                <span>Lecturer: {{ user.name or user.user_id }}</span>
+                <a href="{{ url_for('lecturer_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <!-- Session Selection -->
+            <div class="dashboard-card">
+                <h2>Session Information</h2>
+                <div class="session-controls">
+                    <div class="form-group">
+                        <label for="course">Course Code:</label>
+                        <!-- Free-text course code (override) -->
+                        <input type="text" id="course" placeholder="e.g., COSC101" required>
+
+                        <!-- Optional: pick from active courses -->
+                        <label for="courseSelect" class="small-label">Or select active course:</label>
+                        <select id="courseSelect">
+                            <option value="">Select from active courses…</option>
+                            {% if active_sessions %}
+                                {% for course_code, sessions in active_sessions.items() %}
+                                    <option value="{{ course_code }}"
+                                            data-sessions='{{ sessions|tojson|safe }}'>
+                                        {{ course_code }}
+                                    </option>
+                                {% endfor %}
+                            {% else %}
+                                <option value="" disabled>No active sessions available</option>
+                            {% endif %}
+                        </select>
+                        <small class="help-text">Selecting a course here will fill the course code field and list its active sessions below.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sessionId">Session ID (Optional):</label>
+                        <!-- Free-text session id (override) -->
+                        <input type="text" id="sessionId" placeholder="Leave empty to use selected / active session">
+
+                        <!-- Dropdown for sessions of the selected course -->
+                        <label for="sessionSelect" class="small-label">Or select active session for this course:</label>
+                        <select id="sessionSelect">
+                            <option value="">Use active session for this course…</option>
+                        </select>
+                        <small>If both fields are empty, the system will use the current active session for the selected course (if any).</small>
+                    </div>
+                    <div id="sessionStatus" class="status-message"></div>
+                </div>
+            </div>
+
+            <!-- Camera Section -->
+            <div class="dashboard-card">
+                <h2>Student Identification</h2>
+                <div class="camera-panel">
+                    <div id="cameraContainer" class="camera-container">
+                        <video id="video" autoplay playsinline></video>
+                        <canvas id="overlay" class="overlay-canvas"></canvas>
+                        <canvas id="canvas" style="display: none;"></canvas>
+                        <div id="cameraPlaceholder" class="camera-placeholder">
+                            <div class="placeholder-icon">📹</div>
+                            <p>Click 'Start Camera' to begin identifying students</p>
+                        </div>
+                    </div>
+                    <div id="fps" class="fps-counter" style="display: none;">FPS: 0</div>
+                </div>
+
+                <div class="auth-buttons" style="margin-top: 20px;">
+                    <button type="button" class="btn btn-primary" id="startCameraBtn">Start Camera</button>
+                    <button type="button" class="btn btn-primary" id="identifyBtn" style="display: none;">
+                        <span class="btn-icon">🔍</span>
+                        Identify Student
+                    </button>
+                    <button type="button" class="btn btn-stop" id="stopBtn" style="display: none;">
+                        <span class="btn-icon">⏹</span>
+                        Stop Camera
+                    </button>
+                </div>
+
+                <!-- Identification Result -->
+                <div id="identificationResult" class="status-message" style="display: none; margin-top: 20px;"></div>
+
+                <!-- Mark Attendance Button -->
+                <div id="markAttendanceSection" style="display: none; margin-top: 20px;">
+                    <div class="dashboard-card" style="background: #f0f8ff; border: 2px solid #667eea;">
+                        <h3 id="identifiedStudent">Student Identified</h3>
+                        <p id="studentDetails"></p>
+                        <button type="button" class="btn btn-primary" id="markAttendanceBtn">
+                            <span class="btn-icon">✓</span>
+                            Mark Attendance
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Scanning Indicator -->
+                <div id="scanning" class="scanning" style="display: none;">
+                    <div class="spinner"></div>
+                    <span>Identifying student...</span>
+                </div>
+            </div>
+
+            <!-- Today's Attendance List -->
+            <div class="dashboard-card">
+                <h2>Today's Attendance</h2>
+                <div id="todayAttendance" class="attendance-list">
+                    <p>Attendance will appear here after marking students.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/lecturer_mark_attendance.js') }}"></script>
+</body>
+</html>

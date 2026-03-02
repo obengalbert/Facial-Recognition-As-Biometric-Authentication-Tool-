@@ -1,0 +1,223 @@
+
+<!-- face_login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Recognition Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Force enable all inputs */
+        #user_id {
+            background: white !important;
+            color: #333 !important;
+            border: 2px solid #e0e0e0 !important;
+            pointer-events: auto !important;
+            opacity: 1 !important;
+            cursor: text !important;
+        }
+        
+        #user_id:focus {
+            border-color: #667eea !important;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+            transform: translateY(-1px) !important;
+        }
+        
+        .field-note {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        /* Override any disabled styles */
+        input:not([type="hidden"]) {
+            background: white !important;
+            color: #333 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card face-login-card">
+            <div class="auth-header">
+                <div class="logo">
+                    <span class="logo-icon">👁️</span>
+                </div>
+                <h1>Face Recognition Login</h1>
+                <p>Authenticate using your face</p>
+            </div>
+
+            <!-- Role Selection -->
+            <div class="role-selector">
+                <label>Select Access Level:</label>
+                <div class="role-buttons">
+                    <button type="button" class="role-btn" data-role="lecturer">
+                        <span class="role-icon">👨‍🏫</span>
+                        Lecturer
+                    </button>
+                    <button type="button" class="role-btn" data-role="staff">
+                        <span class="role-icon">👨‍💼</span>
+                        Staff
+                    </button>
+                    <button type="button" class="role-btn" data-role="admin">
+                        <span class="role-icon">👑</span>
+                        Admin
+                    </button>
+                </div>
+                <input type="hidden" id="selectedRole" name="role" value="lecturer">
+            </div>
+
+            <!-- User ID Input (ENABLED AND WORKING) -->
+            <div class="form-group">
+                <label for="user_id">
+                    <span class="icon">👤</span>
+                    User ID
+                </label>
+                <input
+                    type="text"
+                    id="user_id"
+                    name="user_id"
+                    placeholder="Enter your User ID"
+                    required
+                    autocomplete="username"
+                    class="enabled-input"
+                    value=""
+                >
+                <small class="field-note">Enter your User ID to verify with face recognition</small>
+            </div>
+
+            <!-- Status Message -->
+            <div id="statusMessage" class="status-message"></div>
+
+            <!-- Camera Preview -->
+            <div class="camera-section">
+                <div class="section-header">
+                    <h3>Face Authentication</h3>
+                    <p>Position your face in the frame</p>
+                </div>
+                <div class="camera-panel">
+                    <div id="cameraContainer" class="camera-container">
+                        <video id="video" autoplay playsinline></video>
+                        <canvas id="overlay" class="overlay-canvas"></canvas>
+                        <canvas id="canvas" style="display: none"></canvas>
+                        <div id="cameraPlaceholder" class="camera-placeholder">
+                            <div class="placeholder-icon">📹</div>
+                            <p>Click 'Login with Face' to start camera</p>
+                        </div>
+                    </div>
+                    <div id="fps" class="fps-counter" style="display: none">FPS: 0</div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="auth-buttons">
+                <button type="button" class="btn btn-primary" id="startFaceLoginBtn">
+                    <span class="btn-icon">👁️</span>
+                    Login with Face
+                </button>
+                <button type="button" class="btn btn-stop" id="stopBtn" style="display: none">
+                    <span class="btn-icon">⏹</span>
+                    Stop Camera
+                </button>
+                <a href="{{ url_for('login') }}" class="btn btn-secondary">
+                    <span class="btn-icon">←</span>
+                    Back to Login
+                </a>
+            </div>
+
+            <!-- Scanning Indicator -->
+            <div id="scanning" class="scanning" style="display: none">
+                <div class="spinner"></div>
+                <span>Scanning facial features...</span>
+            </div>
+
+            <div class="auth-footer">
+                <p>Advanced facial recognition technology</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Force enable the user_id input on page load with multiple safeguards
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page loaded - enabling User ID input');
+            
+            function enableUserIdInput() {
+                const userIdInput = document.getElementById('user_id');
+                if (userIdInput) {
+                    console.log('Found User ID input, enabling it...');
+                    
+                    // Remove any disabled attributes
+                    userIdInput.removeAttribute('disabled');
+                    userIdInput.removeAttribute('readonly');
+                    
+                    // Force enable styling
+                    userIdInput.style.backgroundColor = 'white';
+                    userIdInput.style.color = '#333';
+                    userIdInput.style.pointerEvents = 'auto';
+                    userIdInput.style.opacity = '1';
+                    userIdInput.style.cursor = 'text';
+                    userIdInput.style.border = '2px solid #e0e0e0';
+                    
+                    // Ensure it's focusable and editable
+                    userIdInput.tabIndex = 0;
+                    
+                    // Add event listeners to maintain enabled state
+                    userIdInput.addEventListener('mousedown', function(e) {
+                        e.stopPropagation();
+                    });
+                    
+                    userIdInput.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        this.focus();
+                    });
+                    
+                    userIdInput.addEventListener('focus', function() {
+                        this.style.borderColor = '#667eea';
+                        this.style.boxShadow = '0 0 0 3px rgba(102, 126, 234, 0.1)';
+                    });
+                    
+                    userIdInput.addEventListener('blur', function() {
+                        this.style.borderColor = '#e0e0e0';
+                        this.style.boxShadow = 'none';
+                    });
+                    
+                    console.log('User ID input enabled successfully');
+                    
+                    // Test if it's working
+                    setTimeout(() => {
+                        userIdInput.focus();
+                        setTimeout(() => {
+                            if (document.activeElement === userIdInput) {
+                                console.log('✓ User ID input is focusable and working');
+                            } else {
+                                console.log('✗ User ID input is not focusable');
+                            }
+                        }, 100);
+                    }, 500);
+                } else {
+                    console.log('User ID input not found');
+                }
+            }
+            
+            // Run immediately
+            enableUserIdInput();
+            
+            // Run again after a short delay to catch any late-disabling
+            setTimeout(enableUserIdInput, 100);
+            setTimeout(enableUserIdInput, 500);
+            setTimeout(enableUserIdInput, 1000);
+            
+            // Also enable on any user interaction
+            document.addEventListener('click', enableUserIdInput);
+            document.addEventListener('keydown', enableUserIdInput);
+        });
+    </script>
+
+    <script src="{{ url_for('static', filename='js/face_login.js') }}"></script>
+</body>
+</html>

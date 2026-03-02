@@ -1,0 +1,137 @@
+<!-- admin_face_capture.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Face Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card admin-card">
+            <div class="auth-header">
+                <div class="logo">
+                    <span class="logo-icon">👤</span>
+                </div>
+                <h1>Admin - Face Registration</h1>
+                <p>Register face encoding for users</p>
+            </div>
+
+            <!-- User Management Form -->
+            <div class="admin-section">
+                <h2>User Management</h2>
+                <form id="userForm" class="auth-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="user_id">User ID:</label>
+                            <input type="text" id="user_id" name="user_id" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="name">Name:</label>
+                            <input type="text" id="name" name="name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="password">Password:</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="role">Role:</label>
+                            <select id="role" name="role" required>
+                                <option value="student">Student</option>
+                                <option value="lecturer">Lecturer</option>
+                                <option value="staff">Staff</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-primary" id="addUserBtn">
+                            <span class="btn-icon">➕</span>
+                            Add User
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="updateUserBtn">
+                            <span class="btn-icon">✏️</span>
+                            Update User
+                        </button>
+                        <button type="button" class="btn btn-danger" id="deleteUserBtn">
+                            <span class="btn-icon">🗑️</span>
+                            Delete User
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Face Capture Section -->
+            <div class="admin-section">
+                <h2>Face Capture</h2>
+                <div class="form-group">
+                    <label for="capture_user_id">User ID for Face Registration:</label>
+                    <input type="text" id="capture_user_id" name="capture_user_id" required>
+                </div>
+
+                <!-- Camera Preview -->
+                <div class="camera-section">
+                    <div class="section-header">
+                        <h3>Face Registration</h3>
+                        <p>Ensure good lighting and face the camera directly</p>
+                    </div>
+                    <div class="camera-panel">
+                        <div id="cameraContainer" class="camera-container">
+                            <video id="video" autoplay playsinline></video>
+                            <canvas id="overlay" class="overlay-canvas"></canvas>
+                            <canvas id="canvas" style="display: none;"></canvas>
+                            <div id="cameraPlaceholder" class="camera-placeholder">
+                                <div class="placeholder-icon">📹</div>
+                                <p>Click 'Start Camera' to begin</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="auth-buttons">
+                    <button type="button" class="btn btn-primary" id="startCameraBtn">
+                        <span class="btn-icon">📹</span>
+                        Start Camera
+                    </button>
+                    <button type="button" class="btn btn-primary" id="captureFaceBtn" style="display: none;">
+                        <span class="btn-icon">📷</span>
+                        Capture & Register Face
+                    </button>
+                    <button type="button" class="btn btn-stop" id="stopBtn" style="display: none;">
+                        <span class="btn-icon">⏹</span>
+                        Stop Camera
+                    </button>
+                </div>
+
+                <!-- Status Message -->
+                <div id="statusMessage" class="status-message"></div>
+
+                <!-- Scanning Indicator -->
+                <div id="scanning" class="scanning" style="display: none;">
+                    <div class="spinner"></div>
+                    <span>Processing facial data...</span>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="auth-buttons">
+                <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">
+                    <span class="btn-icon">←</span>
+                    Back to Admin Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/admin_face_capture.js') }}"></script>
+</body>
+</html>

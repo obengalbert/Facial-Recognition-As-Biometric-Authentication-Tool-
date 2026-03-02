@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>System Performance Reporter</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .btn { 
+            background: #2c3e50; 
+            color: white; 
+            padding: 15px 25px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-size: 16px;
+            margin: 10px 5px;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn:hover { background: #34495e; }
+        .btn.generate { background: #27ae60; }
+        .btn.generate:hover { background: #229954; }
+        .btn.check { background: #3498db; }
+        .btn.check:hover { background: #2980b9; }
+        .status { padding: 15px; margin: 20px 0; border-radius: 5px; background: #e8f4fd; border-left: 4px solid #3498db; }
+        .feature-list { margin: 20px 0; }
+        .feature-item { padding: 10px; margin: 5px 0; background: #f8f9fa; border-left: 3px solid #27ae60; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 System Performance Reporter</h1>
+        <p>Generate comprehensive system performance reports with detailed analytics.</p>
+        
+        <div class="status" id="systemStatus">
+            Checking system status...
+        </div>
+        
+        <div class="feature-list">
+            <h3>Report Includes:</h3>
+            <div class="feature-item">✅ System Health Status</div>
+            <div class="feature-item">📈 Performance Metrics</div>
+            <div class="feature-item">👥 User Statistics</div>
+            <div class="feature-item">🤖 Model Analysis</div>
+            <div class="feature-item">📅 Attendance System Status</div>
+            <div class="feature-item">🛡️ Security Audit</div>
+            <div class="feature-item">💻 Hardware Resources</div>
+            <div class="feature-item">💡 Recommendations</div>
+        </div>
+        
+        <div>
+            <a href="/admin/api/generate_system_report" class="btn generate">
+                📄 Generate Comprehensive Report (HTML)
+            </a>
+            
+            <button class="btn check" onclick="quickCheck()">
+                🔍 Quick System Check
+            </button>
+        </div>
+        
+        <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 5px;">
+            <strong>💡 Tip:</strong> The generated HTML report includes a "Print as PDF" button for creating PDF versions.
+        </div>
+        
+        <div id="result" style="margin-top: 20px; padding: 15px; border-radius: 5px;"></div>
+    </div>
+
+    <script>
+        function quickCheck() {
+            fetch('/admin/api/quick_system_check')
+                .then(response => response.json())
+                .then(data => {
+                    const statusDiv = document.getElementById('systemStatus');
+                    if (data.success) {
+                        statusDiv.style.background = data.system_status === 'healthy' ? '#d4edda' : '#fff3cd';
+                        statusDiv.style.borderLeftColor = data.system_status === 'healthy' ? '#27ae60' : '#f39c12';
+                        statusDiv.innerHTML = `<strong>System Status:</strong> ${data.health_status}<br>
+                                              <strong>Overall:</strong> ${data.system_status.toUpperCase()}<br>
+                                              <small>Last checked: ${new Date().toLocaleTimeString()}</small>`;
+                    } else {
+                        statusDiv.style.background = '#f8d7da';
+                        statusDiv.style.borderLeftColor = '#e74c3c';
+                        statusDiv.innerHTML = `❌ ${data.message}`;
+                    }
+                })
+                .catch(error => {
+                    document.getElementById('systemStatus').innerHTML = '❌ Failed to check system status';
+                });
+        }
+        
+        // Run quick check on page load
+        quickCheck();
+    </script>
+</body>
+</html>
